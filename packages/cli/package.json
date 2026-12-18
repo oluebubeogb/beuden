@@ -1,0 +1,19 @@
+{
+  "name": "@beuden/cli",
+  "version": "0.0.1",
+  "description": "bdn – the Beuden command line tool.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "bin": {
+    "bdn": "./src/index.ts"
+  },
+  "dependencies": {
+    "@beuden/agent-core": "workspace:*",
+    "@beuden/ai-client": "workspace:*",
+    "@beuden/analyzer": "workspace:*",
+    "@beuden/file-system": "workspace:*",
+    "@beuden/git-manager": "workspace:*",
+    "@beuden/ignore-manager": "workspace:*",
+    "commander": "^15.1.0"
+  }
+}

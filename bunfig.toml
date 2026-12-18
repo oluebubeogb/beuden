@@ -1,0 +1,8 @@
+[install]
+# Copy packages into node_modules instead of symlinking.
+# On Windows, symlinks need extra rights and fail with EPERM without them.
+backend = "copyfile"
+
+[test]
+# Agent integration tests run real git, a real check runner and concurrent builds on Windows.
+timeout = 30000

@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+
+# Beuden runtime data (state, zips, locks, uploads)
+data/*
+!data/.gitkeep
+workspace/*
+!workspace/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tooling / chat attachments
+.cloud-attachments/
+.freebuff/

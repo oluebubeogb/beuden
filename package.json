@@ -1,0 +1,29 @@
+{
+  "name": "beuden",
+  "version": "0.0.1",
+  "description": "Beuden (bdn) – a smart, lightweight AI coding agent that can build, analyze, improve and manage software projects.",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "bdn": "bun packages/cli/src/index.ts",
+    "ui": "bun apps/web/server.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run typecheck && bun test"
+  },
+  "devDependencies": {
+    "@beuden/agent-core": "workspace:*",
+    "@beuden/ai-client": "workspace:*",
+    "@beuden/analyzer": "workspace:*",
+    "@beuden/file-system": "workspace:*",
+    "@beuden/git-manager": "workspace:*",
+    "@beuden/ignore-manager": "workspace:*",
+    "@types/bun": "^1.4.5",
+    "jszip": "^3.10.2",
+    "typescript": "^5.9.0"
+  }
+}
