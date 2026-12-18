@@ -8,6 +8,7 @@
 
 ### Fixed
 
+- **`install.sh` works in Git Bash on Windows.** When Bun is missing in a Windows shell (Git Bash, MSYS, Cygwin), `install.sh` now installs Bun with the PowerShell installer instead of the bash installer, which needs `unzip`. It also finds `bun.exe` in `~/.bun/bin`.
 - **Stop a running task.** New `bdn stop` command (and a **Stop task** button in the web UI plus `POST /api/stop`). A running agent aborts the in-flight AI call and stops at the next check; a paused task stops at once. Stopped tasks have status `stopped`, keep finished steps, and resume with `bdn continue`.
 - **Status questions are answered, not added as steps.** Messages like `any issue` or `what is left?` during a running task (CLI `bdn tell` or web chat) get a local status answer in the feed and never become a plan step or trigger a resume.
 - **Default model is now `openai/gpt-4.1-mini`.** Change it with `bdn settings set model_default <owner/name>` or the web UI.

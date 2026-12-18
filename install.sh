@@ -11,27 +11,55 @@ BIN_DIR="${BEUDEN_BIN_DIR:-$BUN_DIR/bin}"
 say() { printf '%s\n' "$*"; }
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 
+is_windows_sh() {
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+find_bun() {
+  if command -v bun >/dev/null 2>&1; then
+    return 0
+  fi
+  for p in "$BIN_DIR/bun" "$BIN_DIR/bun.exe" "$HOME/.bun/bin/bun" "$HOME/.bun/bin/bun.exe"; do
+    if [ -x "$p" ]; then
+      export PATH="$(dirname "$p"):$PATH"
+      return 0
+    fi
+  done
+  return 1
+}
+
 command -v git >/dev/null 2>&1 || fail "git is required. Install git, then run this again."
 
-if ! command -v bun >/dev/null 2>&1; then
-  if [ -x "$BIN_DIR/bun" ]; then
+if ! find_bun; then
+  say "Bun is not installed. Installing Bun now..."
+  if is_windows_sh && command -v powershell.exe >/dev/null 2>&1; then
+    # Git Bash / MSYS on Windows: the Bun bash installer needs unzip, the PowerShell one does not.
+    # The Bun script can fail at its last step (adding Bun to the Windows PATH) after Bun is placed.
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "irm https://bun.sh/install.ps1 | iex" || true
+    export PATH="$BIN_DIR:$HOME/.bun/bin:$PATH"
+    find_bun || fail "Bun install failed. See https://bun.sh"
+  elif command -v curl >/dev/null 2>&1; then
+    curl -fsSL https://bun.sh/install | bash
+    export PATH="$BIN_DIR:$PATH"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO- https://bun.sh/install | bash
     export PATH="$BIN_DIR:$PATH"
   else
-    say "Bun is not installed. Installing Bun now..."
-    if command -v curl >/dev/null 2>&1; then
-      curl -fsSL https://bun.sh/install | bash
-    elif command -v wget >/dev/null 2>&1; then
-      wget -qO- https://bun.sh/install | bash
-    else
-      fail "curl or wget is required to install Bun. See https://bun.sh"
-    fi
-    export PATH="$BIN_DIR:$PATH"
+    fail "curl or wget is required to install Bun. See https://bun.sh"
   fi
 fi
 
 BUN_BIN="$(command -v bun || true)"
-if [ -z "$BUN_BIN" ] && [ -x "$BIN_DIR/bun" ]; then
-  BUN_BIN="$BIN_DIR/bun"
+if [ -z "$BUN_BIN" ]; then
+  for p in "$BIN_DIR/bun" "$BIN_DIR/bun.exe" "$HOME/.bun/bin/bun" "$HOME/.bun/bin/bun.exe"; do
+    if [ -x "$p" ]; then
+      BUN_BIN="$p"
+      break
+    fi
+  done
 fi
 [ -n "$BUN_BIN" ] || fail "Bun was not found. Open a new terminal and run this installer again."
 
